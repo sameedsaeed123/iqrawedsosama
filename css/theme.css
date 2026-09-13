@@ -1,0 +1,233 @@
+/* Mor Mahal — ivory, lotus magenta, peacock teal and antique gold */
+:root {
+  --font-script: 'Alex Brush', 'Great Vibes', cursive;
+  --font-display: 'Cinzel', 'Trajan Pro', Georgia, serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  --display-weight: 500;
+
+  --page: #eadcc6;
+  --bg: #f7efe3;
+  --bg-alt: #f0e3d0;
+  --card: #fffaf2;
+  --field: #ffffff;
+
+  --ink: #4a2a1f;
+  --ink-soft: #714e3e;
+  --names: #7d2a4f;
+  --accent: #962e5c;
+  --on-accent: #ffffff;
+  --gold: #b0852f;
+  --gold-soft: rgb(176 133 47 / .4);
+  --gold-deep: #7e5c17;
+  --line: rgb(74 42 31 / .12);
+  --line-strong: rgb(74 42 31 / .26);
+  --ring: rgb(150 46 92 / .2);
+  --danger: #b42318;
+  --tape: rgb(222 196 140 / .8);
+
+  --particle: radial-gradient(circle, #f6d77f 0 28%, rgb(246 215 127 / .35) 29% 55%, transparent 60%);
+
+  --env-back: #1c6268;
+  --env-front: #247277;
+  --env-flap: #1f6a70;
+  --paper: #fffaf0;
+  --seal: #b0852f;
+  --seal-hi: #f1cf7c;
+  --seal-lo: #7a5816;
+  --seal-ink: #fff6dc;
+
+  --venue-ink: #fff8ea;
+  --venue-orn: #e8c46f;
+  --venue-overlay: linear-gradient(180deg, rgb(28 14 8 / .78) 0%, rgb(28 14 8 / .55) 30%, rgb(28 14 8 / .14) 58%, rgb(28 14 8 / .55) 100%);
+
+  --cd-overlay: linear-gradient(180deg, rgb(15 45 45 / .35), rgb(15 45 45 / .55));
+  --cd-card: rgb(255 250 242 / .95);
+  --cd-radius: 50% 50% 18px 18px / 24% 24% 18px 18px;
+
+  --footer-bg: #0f4f55;
+  --footer-ink: #f6ead2;
+  --footer-orn: #d9b25f;
+
+  --cue-bottom: 1.2%;
+  --art-ratio: .5627; /* hero.jpg is 736 × 1308 */
+}
+
+/* ---------- Hero: copy is placed around the rings and gold dividers in the art ---------- */
+.hero__content { inset: 0; display: block; }
+
+.hero__group {
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+/* Each group sits in a clear band of the illustration:
+   top of the arch · between rings and first divider · between dividers ·
+   and the open space between the couple and the peacocks */
+.hero__group--top   { top: 15%; }
+.hero__group--tag   { top: 36.4%; left: 16%; right: 16%; }
+.hero__group--names { top: 46.2%; height: 12.4%; justify-content: center; }
+.hero__group--date  { top: 60.2%; left: 32%; right: 16%; }
+.hero__group--cta   { top: 74.4%; left: 35%; right: 21%; }
+
+.hero__bismillah {
+  margin: 0 0 1.4cqw;
+  font-family: var(--font-serif);
+  font-size: max(11px, 3.2cqw);
+  font-style: italic;
+  color: var(--gold-deep);
+}
+.hero__script-top {
+  margin: .6cqw 0 0;
+  font-family: var(--font-script);
+  font-size: 7.4cqw;
+  line-height: 1.05;
+  color: var(--names);
+}
+.hero__group--tag .eyebrow { font-size: max(8.5px, 2.2cqw); letter-spacing: .24em; }
+.hero__group--tag .hero__tag {
+  margin: .6cqw 0 0;
+  font-family: var(--font-serif);
+  font-size: max(11px, 3.5cqw);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
+
+.hero__names { display: flex; align-items: baseline; justify-content: center; gap: 2cqw; white-space: nowrap; }
+.hero__names .hero__name { font-size: 9.4cqw; }
+.hero__names .hero__amp { font-size: 6cqw; margin: 0; }
+
+.hero__group--date .date-row { gap: 2.4cqw; }
+.hero__group--date .date-row__day { font-size: 8.6cqw; }
+.hero__group--date .hero__when { font-size: 4.2cqw; }
+
+.hero__group--cta .hero__cta { gap: 1.8cqw; margin: 0; width: 100%; }
+.hero__group--cta .btn { flex: 1; padding: 0 1.2cqw; letter-spacing: .12em; }
+.hero .btn--ghost { background: rgb(255 250 242 / .88); }
+.hero .btn--solid { box-shadow: 0 10px 24px -8px rgb(150 46 92 / .8); }
+
+/* ---------- Intro: carved palace doors swing open ---------- */
+.intro {
+  background:
+    radial-gradient(circle at 50% 50%, rgb(201 161 74 / .2) 0 1.5px, transparent 2.5px) 0 0 / 22px 22px,
+    linear-gradient(180deg, #0e4a51, #082e33);
+  transition: opacity .6s ease .9s;
+}
+.intro.is-leaving { opacity: 0; }
+
+/* The doorway keeps door proportions on wide screens; the palace wall fills the rest */
+.intro__gate {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: min(100%, calc(100vh * .62));
+  margin: 0 auto;
+  background: radial-gradient(60% 50% at 50% 50%, #fff3d6 0%, #f0d9a8 50%, #b98a3c 100%);
+  box-shadow: 0 0 0 2px #c9a14a, 0 0 90px rgb(0 0 0 / .55);
+  perspective: 1600px;
+}
+
+.door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.2%;
+  background:
+    radial-gradient(circle at 50% 50%, rgb(240 205 120 / .28) 0 1.5px, transparent 2.5px) 0 0 / 20px 20px,
+    radial-gradient(circle at 50% 50%, transparent 7px, rgb(240 205 120 / .12) 8px 9px, transparent 10px) 10px 10px / 20px 20px,
+    linear-gradient(180deg, #16646b 0%, #0c434a 100%);
+  box-shadow:
+    inset 0 0 0 10px #0b3d44,
+    inset 0 0 0 12px #c9a14a,
+    inset 0 0 70px rgb(0 0 0 / .4);
+  backface-visibility: hidden;
+  transition: transform 1.5s cubic-bezier(.65, 0, .25, 1);
+}
+.door--l { left: 0; transform-origin: left center; }
+.door--r { right: 0; transform-origin: right center; }
+.intro.is-leaving .door--l { transform: rotateY(105deg); }
+.intro.is-leaving .door--r { transform: rotateY(-105deg); }
+
+.door svg {
+  position: absolute;
+  inset: 5% 0 4% 9%;
+  width: 91%;
+  height: 91%;
+  color: #d8b25e;
+}
+.door--r svg { left: 0; right: 9%; transform: scaleX(-1); }
+
+.door::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fbe3a0, #a37a2a);
+  box-shadow: 0 2px 4px rgb(0 0 0 / .5);
+}
+.door--l::after { right: 22px; }
+.door--r::after { left: 22px; }
+
+.medallion {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: min(56vw, 230px, 44vh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffaf0 0 58%, #f3e2bd 100%);
+  box-shadow:
+    0 0 0 6px #c9a14a,
+    0 0 0 12px rgb(11 61 68 / .9),
+    0 0 0 14px #c9a14a,
+    0 30px 60px -20px rgb(0 0 0 / .6);
+  text-align: center;
+  color: var(--ink);
+  transition: opacity .45s ease, transform .6s ease;
+}
+.intro.is-leaving .medallion { opacity: 0; transform: scale(.85); }
+
+.medallion__inner { padding: 0 18px; }
+.medallion .eyebrow { color: var(--gold-deep); font-size: .62rem; }
+.medallion__names {
+  margin: 4px 0;
+  font-family: var(--font-script);
+  font-size: clamp(2.2rem, 10vw, 2.8rem);
+  line-height: 1;
+  color: var(--names);
+}
+.medallion__date {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: .72rem;
+  letter-spacing: .24em;
+  color: var(--ink-soft);
+}
+
+.intro__hint { color: #f6e7c1; text-shadow: 0 1px 6px rgb(0 0 0 / .5); }
+
+@media (max-height: 560px) and (orientation: landscape) {
+  .medallion__names { font-size: 1.7rem; }
+  .medallion .eyebrow, .medallion__date { font-size: .56rem; }
+}
+
+.section__title { letter-spacing: .1em; }
+.event__title { font-size: 1.05rem; letter-spacing: .06em; }
+.venue__name { letter-spacing: .08em; }
+.countdown__units { --unit-size: clamp(1.6rem, 7.5cqi, 2.5rem); }
+
+@container (min-width: 640px) {
+  .event__title { font-size: 1.2rem; }
+}
