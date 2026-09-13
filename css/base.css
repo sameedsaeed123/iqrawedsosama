@@ -4,8 +4,8 @@
 
    Layout
    · < 1024px  single column, full width
-   · ≥ 1024px  split screen: the invitation art stays pinned on the left,
-               the sections scroll on the right
+   · ≥ 1024px  the invitation card sits centre-stage in a full-height hero
+               over a soft blur of its own artwork; sections run full width
    ========================================================================== */
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -378,6 +378,7 @@ html:not(.js) .hero [data-hero] {
   opacity: 0;
   animation: fall var(--d) linear var(--delay) infinite;
 }
+.particles--stage { display: none; }
 .particles--rise .particle {
   top: auto;
   bottom: -4%;
@@ -1026,39 +1027,95 @@ select.input {
 .footer .ornament { color: var(--footer-orn, var(--gold)); }
 
 /* ==========================================================================
-   Wide screens: pinned cover on the left, scrolling story on the right
+   Wide screens: the invitation card is presented centre-stage in a
+   full-height hero; the sections below run full width.
    ========================================================================== */
 @media (min-width: 1024px) {
-  body { background: var(--page); }
-  .backdrop { display: block; }
-
-  .invite {
-    display: grid;
-    grid-template-columns: min(50vw, calc(100vh * var(--art-ratio))) minmax(0, 1fr);
-    background: transparent;
-  }
+  .backdrop { display: block; opacity: .9; filter: blur(40px) saturate(1.35); }
+  .particles--stage { display: block; z-index: 0; }
+  .invite { background: transparent; }
 
   .hero {
-    position: sticky;
-    top: 0;
-    align-self: start;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    height: 100vh;
-    height: 100dvh;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 5vh 48px 11vh;
     background: transparent;
   }
-  .hero__frame {
-    width: 100%;
-    max-width: calc(100dvh * var(--art-ratio));
-    box-shadow: 0 30px 80px -30px rgb(0 0 0 / .5);
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--hero-stage, radial-gradient(ellipse at 50% 42%, rgb(255 255 255 / .12) 0%, rgb(0 0 0 / .25) 100%));
+    pointer-events: none;
   }
-  .scroll-cue { display: none; }
 
-  .content {
-    min-width: 0;
-    box-shadow: -24px 0 60px -30px rgb(0 0 0 / .3);
+  /* The card: exactly the artwork's proportions, 84% of the screen tall */
+  .hero__frame {
+    width: min(calc(84dvh * var(--art-ratio)), 760px);
+    border-radius: 18px;
+    outline: 1px solid rgb(255 255 255 / .6);
+    outline-offset: 12px;
+    box-shadow:
+      0 50px 110px -40px rgb(0 0 0 / .6),
+      0 18px 40px -20px rgb(0 0 0 / .3);
+    opacity: 0;
+    transform: translateY(22px) scale(.97);
+    transition:
+      opacity 1s ease .15s,
+      transform 1.3s cubic-bezier(.2, .8, .2, 1) .15s;
+  }
+  body.is-open .hero__frame,
+  html:not(.js) .hero__frame { opacity: 1; transform: none; }
+
+  .scroll-cue { bottom: 3.2vh; }
+
+  .content { box-shadow: 0 -30px 60px -34px rgb(0 0 0 / .3); }
+
+  /* Venue: crisp photo card beside the details instead of a stretched backdrop */
+  .venue {
+    display: grid;
+    grid-template-columns: minmax(0, 460px) minmax(0, 440px);
+    grid-template-areas: "photo head" "photo map";
+    justify-content: center;
+    align-content: center;
+    column-gap: clamp(56px, 7vw, 120px);
+    row-gap: 30px;
+    min-height: 0;
+    padding: 120px 48px;
+    background: var(--bg-alt);
+    color: var(--ink);
+    text-align: left;
+  }
+  .venue::before { display: none; }
+  .venue > .venue__bg {
+    position: relative;
+    inset: auto;
+    z-index: 1;
+    grid-area: photo;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    border-radius: 22px;
+    box-shadow: 0 44px 90px -44px rgb(0 0 0 / .5);
+    transform: translateY(28px);
+    transition: transform 1.3s cubic-bezier(.2, .8, .2, 1);
+  }
+  .venue.is-in > .venue__bg { transform: none; }
+  .venue header { grid-area: head; align-self: end; text-shadow: none; }
+  .venue .eyebrow { color: var(--ink-soft); opacity: 1; }
+  .venue .section__title { color: var(--ink); }
+  .venue .ornament { margin: 10px 0 14px; color: var(--gold); }
+  .venue__addr { color: var(--ink-soft); opacity: 1; }
+  .venue .map-card {
+    grid-area: map;
+    align-self: start;
+    margin: 0;
+    background: var(--card);
+    border: 1px solid var(--line);
+    box-shadow: 0 24px 44px -28px rgb(40 20 10 / .4);
   }
 }
 
@@ -1082,4 +1139,5 @@ select.input {
   [data-reveal] { opacity: 1; transform: none; }
   .polaroid[data-reveal] { opacity: 1; transform: rotate(var(--r)); }
   .hero__art, .venue__bg { transform: none; }
+  .hero__frame { opacity: 1 !important; transform: none !important; }
 }

@@ -19,12 +19,12 @@ Sample couple: **Mahnoor & Zain**. Every name, date and venue is placeholder tex
 ## Responsive layout
 
 - **Phones and tablets (under 1024px):** a single full-width column. Hero text is sized in container units, so it stays locked to the artwork at every width, down to 320px.
-- **Laptops and desktops (1024px and up):** a split screen. The invitation artwork stays pinned on the left while the story scrolls on the right.
+- **Laptops and desktops (1024px and up):** the invitation card sits centre-stage in a full-height hero, over a soft blur of its own artwork. The sections below run full width, and the venue switches to a photo-beside-details layout.
 - Respects `prefers-reduced-motion`.
 
 ## Background music
 
-Add the track as **`assets/audio/tum.mp3`** ("TUM" by Murtaza Qizilbash).
+The track lives at **`assets/audio/tum.mp3`** ("TUM" by Murtaza Qizilbash).
 
 It plays through a single `<audio loop>` element with no visible controls. The page calls `play()` inside the guest's first tap on the intro, which satisfies browser autoplay-with-sound rules. It does not rely on page-load autoplay, which browsers silently block.
 

@@ -76,9 +76,10 @@
     body.classList.remove('is-locked');
   }
 
-  /* ---------- Drifting particles in the hero ---------- */
-  const particles = document.querySelector('.particles');
-  if (particles && !reduceMotion) {
+  /* ---------- Drifting particles: on the card, and around it on wide screens ---------- */
+  const populateParticles = (particles) => {
+    if (particles.dataset.ready || getComputedStyle(particles).display === 'none') return;
+    particles.dataset.ready = 'true';
     const count = Number(particles.dataset.count || 14);
     const [minSize, maxSize] = (particles.dataset.size || '6,14').split(',').map(Number);
     const frag = document.createDocumentFragment();
@@ -99,6 +100,12 @@
       frag.appendChild(p);
     }
     particles.appendChild(frag);
+  };
+  if (!reduceMotion) {
+    const particleLayers = document.querySelectorAll('.particles');
+    particleLayers.forEach(populateParticles);
+    const wide = window.matchMedia('(min-width: 1024px)');
+    if (wide.addEventListener) wide.addEventListener('change', () => particleLayers.forEach(populateParticles));
   }
 
   /* ---------- Scroll reveals ---------- */

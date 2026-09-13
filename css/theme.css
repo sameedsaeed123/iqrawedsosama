@@ -51,6 +51,7 @@
 
   --cue-bottom: 1.2%;
   --art-ratio: .5627; /* hero.jpg is 736 × 1308 */
+  --hero-stage: radial-gradient(ellipse at 50% 40%, rgb(255 240 212 / .12) 0%, rgb(14 58 62 / .48) 100%);
 }
 
 /* ---------- Hero: copy is placed around the rings and gold dividers in the art ---------- */
