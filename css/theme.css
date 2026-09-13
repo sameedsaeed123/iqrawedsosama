@@ -39,7 +39,7 @@
 
   --venue-ink: #fff8ea;
   --venue-orn: #e8c46f;
-  --venue-overlay: linear-gradient(180deg, rgb(28 14 8 / .78) 0%, rgb(28 14 8 / .55) 30%, rgb(28 14 8 / .14) 58%, rgb(28 14 8 / .55) 100%);
+  --venue-overlay: linear-gradient(180deg, rgb(28 14 8 / .8) 0%, rgb(28 14 8 / .64) 38%, rgb(28 14 8 / .1) 64%, rgb(28 14 8 / .48) 100%);
 
   --cd-overlay: linear-gradient(180deg, rgb(15 45 45 / .35), rgb(15 45 45 / .55));
   --cd-card: rgb(255 250 242 / .95);
