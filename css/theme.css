@@ -108,6 +108,7 @@
 .hero__group--date .date-row__day { font-size: 8.6cqw; }
 .hero__group--date .hero__when { font-size: 4.2cqw; }
 .hero__group--date .hero__where { white-space: normal; text-align: left; letter-spacing: .1em; line-height: 1.35; }
+.hero__where .nowrap { white-space: nowrap; }
 
 .hero__group--cta .hero__cta { gap: 1.8cqw; margin: 0; width: 100%; }
 .hero__group--cta .btn { flex: 1; padding: 0 1.2cqw; letter-spacing: .12em; }
