@@ -7,7 +7,7 @@ This copy is the English version of the family's printed Urdu card for **Iqra Sh
 ## Sections
 
 1. **Intro reveal**: carved palace doors that swing open. The guest's first tap also starts the music.
-2. **Hero**: names, date, venue and *RSVP* / *View schedule* buttons laid over the invitation artwork.
+2. **Hero**: names, date, venue and *RSVP* / *View schedule* buttons laid over the invitation art work.
 3. **Dawat-e-Shaadi**: Surah Ar-Rum 30:21, then tap the wax seal and the letter slides out of the envelope.
 4. **The Venue**: a photo of the Barat hall, the address, a QR code and an *Open in Maps* link.
 5. **Wedding Events**: Mehndi and Barat on a timeline whose line draws itself as you scroll.
