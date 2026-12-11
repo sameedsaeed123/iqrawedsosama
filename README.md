@@ -2,19 +2,18 @@
 
 Mor Mahal is a Mughal-inspired shaadi invitation with lotus and peacock motifs, built as a single static page with plain HTML, CSS and vanilla JavaScript. There is no build step.
 
-Sample couple: **Mahnoor & Zain**. Every name, date and venue is placeholder text you can edit.
+This copy is the English version of the family's printed Urdu card for **Iqra Sharif**: Mehndi on Thursday 24 December 2026 at Gulshan-e-Rehmat, Sadar Din Colony, Bahawalnagar, and Barat on Friday 25 December 2026, 2:00 PM, at Al-Quraish Marriage Hall, Bahawalnagar.
 
 ## Sections
 
 1. **Intro reveal**: carved palace doors that swing open. The guest's first tap also starts the music.
 2. **Hero**: names, date, venue and *RSVP* / *View schedule* buttons laid over the invitation artwork.
-3. **Our Moments**: a polaroid photo wall that flies in as you scroll.
-4. **Our Story**: tap the wax seal and the letter slides out of the envelope.
-5. **Our Venue**: a full-bleed photo, the address, a QR code and an *Open in Maps* link.
-6. **Wedding Events**: a timeline whose line draws itself as you scroll.
-7. **Countdown**: a live days / hours / minutes / seconds counter.
-8. **RSVP**: a form with inline validation and a thank-you state.
-9. **Gift registry** and footer.
+3. **Dawat-e-Shaadi**: Surah Ar-Rum 30:21, then tap the wax seal and the letter slides out of the envelope.
+4. **The Venue**: a photo of the Barat hall, the address, a QR code and an *Open in Maps* link.
+5. **Wedding Events**: Mehndi and Barat on a timeline whose line draws itself as you scroll.
+6. **Countdown**: a live days / hours / minutes / seconds counter to the Barat.
+7. **RSVP**: a form with inline validation and a thank-you state.
+8. **Your Hosts** and footer.
 
 ## Responsive layout
 
@@ -50,11 +49,6 @@ Then open http://localhost:8080.
 
 ## Image credits
 
-The hero artwork is the supplied invitation template. The photos below were sourced from Pinterest as stand-ins. Replace them with the couple's own photos before sharing publicly.
+The hero artwork is the supplied invitation template, and `assets/img/venue.webp` is the family's photo of the hall. The countdown backdrop was sourced from Pinterest as a stand-in:
 
-- `assets/img/moment-1.jpg` — https://i.pinimg.com/originals/8e/d1/52/8ed152678859d57186d9dce4618e4135.jpg
-- `assets/img/moment-2.jpg` — https://i.pinimg.com/originals/3d/95/44/3d95442b7a975808a8241407f8116422.jpg
-- `assets/img/moment-3.jpg` — https://i.pinimg.com/originals/e2/d5/56/e2d5563c72c0acd0fb6abc6b06394fd3.jpg
-- `assets/img/moment-4.jpg` — https://i.pinimg.com/originals/6c/86/61/6c8661f9d5d30f3db928a9112c8f70fb.jpg
-- `assets/img/venue.jpg` — https://i.pinimg.com/originals/3c/ab/7d/3cab7d12646ff6b70ec92a4d03c536f8.jpg
 - `assets/img/countdown.jpg` — https://i.pinimg.com/originals/b4/2f/c5/b42fc5b7d3f81bc296cedb0ff802f2ee.jpg
