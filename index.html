@@ -8,12 +8,12 @@
   <meta name="theme-color" content="#f7efe3">
   <meta property="og:title" content="Iqra &amp; Osama — Shaadi Invitation">
   <meta property="og:description" content="Barat · Friday, 25 December 2026 · Al-Quraish Marriage Hall, Bahawalnagar">
-  <meta property="og:image" content="assets/img/hero.jpg">
+  <meta property="og:image" content="assets/img/card.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A6%9A%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/img/hero.jpg">
+  <link rel="preload" as="image" href="assets/img/card.webp">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/theme.css">
   <script>document.documentElement.classList.add('js');</script>
@@ -22,7 +22,7 @@
   <!-- Background track: "TUM" by Murtaza Qizilbash. Starts on the intro tap and loops; no visible controls. -->
   <audio id="bgm" src="assets/audio/tum.mp3" loop preload="auto"></audio>
 
-  <div class="backdrop" style="background-image:url('assets/img/hero.jpg')" aria-hidden="true"></div>
+  <div class="backdrop" style="background-image:url('assets/img/card.webp')" aria-hidden="true"></div>
 
   <!-- 1. Intro reveal -->
   <div id="intro" class="intro" role="button" tabindex="0" aria-label="Tap to open the invitation" data-duration="1500">
@@ -61,45 +61,19 @@
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="particles particles--stage" data-count="34" data-size="5,12" aria-hidden="true"></div>
       <div class="hero__frame">
-      <img class="hero__art" src="assets/img/hero.jpg" width="736" height="1308" alt="Illustrated bride in a pink lehenga and groom in a floral sherwani beneath a Mughal arch, with lotus flowers and peacocks">
+      <img class="hero__art" src="assets/img/card.webp" width="1240" height="2201" alt="Wedding card. In the name of Allah, the Most Gracious, the Most Merciful. Dawat-e-Shaadi: Dr. Muhammad Shafi Shahid, Muhammad Sharif Qamar, Haji Khalid Hussain and Muhammad Ahmad Hussain cordially invite you and your family to the wedding of our beloved daughter Iqra Sharif with Osama. Barat on Friday, 25th December 2026, at 2:00 PM, Al-Quraish Marriage Hall, Bahawalnagar. Mehndi on Thursday, 24th December, at 8:00 PM, Gulshan-e-Rehmat, Sadar Din Colony. Kindly arrive on time.">
       <div class="particles" data-count="18" data-size="4,9" aria-hidden="true"></div>
 
       <div class="hero__content">
-        <div class="hero__group hero__group--top" data-hero style="--i:0">
-          <p class="hero__bismillah">Bismillah ir-Rahman ir-Raheem</p>
-          <p class="hero__script-top">Save the date</p>
-        </div>
-        <div class="hero__group hero__group--tag" data-hero style="--i:1">
-          <p class="eyebrow">By the grace of Allah</p>
-          <p class="hero__tag">we invite you to the wedding of our beloved daughter</p>
-        </div>
-        <div class="hero__group hero__group--names" data-hero style="--i:2">
-          <h1 class="hero__names" id="hero-title" tabindex="-1">
-            <span class="hero__name">Iqra</span>
-            <span class="hero__amp" aria-hidden="true">&amp;</span>
-            <span class="sr-only">and</span>
-            <span class="hero__name">Osama</span>
-          </h1>
-        </div>
-        <div class="hero__group hero__group--date" data-hero style="--i:3">
-          <div class="date-row">
-            <span class="date-row__side">Dec</span>
-            <span class="date-row__day">25</span>
-            <span class="date-row__side">2026</span>
-          </div>
-          <p class="hero__when">Friday · Barat at 2:00 PM</p>
-          <p class="hero__where">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span><span class="nowrap">Al-Quraish Hall,</span><br><span class="nowrap">Bahawalnagar</span></span>
-          </p>
-        </div>
-        <div class="hero__group hero__group--cta" data-hero style="--i:4">
-          <div class="hero__cta">
-            <a class="btn btn--solid" href="#rsvp">RSVP</a>
-            <a class="btn btn--ghost" href="#schedule">Schedule</a>
-          </div>
-        </div>
+        <h1 class="sr-only" id="hero-title" tabindex="-1">Iqra &amp; Osama</h1>
+        <!-- Invisible tap target over the hall address printed on the card -->
+        <a class="hero__map" href="https://share.google/itwWOt5K3x9eiuXjk" target="_blank" rel="noopener" aria-label="Open Al-Quraish Marriage Hall in Google Maps"></a>
       </div>
+      </div>
+
+      <div class="hero__cta" data-hero style="--i:1">
+        <a class="btn btn--solid" href="#rsvp">RSVP</a>
+        <a class="btn btn--ghost" href="#schedule">Schedule</a>
       </div>
 
       <a class="scroll-cue" href="#story" aria-label="Scroll to the invitation message">

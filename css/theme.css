@@ -49,71 +49,28 @@
   --footer-ink: #f6ead2;
   --footer-orn: #d9b25f;
 
-  --cue-bottom: 1.2%;
-  --art-ratio: .5627; /* hero.jpg is 736 × 1308 */
+  --cue-bottom: 12px;
+  --art-ratio: .5634; /* card.webp is 1240 × 2201 */
   --hero-stage: radial-gradient(ellipse at 50% 40%, rgb(255 240 212 / .12) 0%, rgb(14 58 62 / .48) 100%);
 }
 
-/* ---------- Hero: copy is placed around the rings and gold dividers in the art ---------- */
+/* ---------- Hero: the printed invitation card is the artwork ---------- */
+.hero { padding-bottom: 68px; }
 .hero__content { inset: 0; display: block; }
+/* Sits over the hall address printed on the card (measured on the 1080 × 1917 render) */
+.hero__map { position: absolute; left: 32.5%; width: 36%; top: 65.2%; height: 5.4%; border-radius: 8px; }
+.hero__map:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-.hero__group {
-  position: absolute;
-  left: 20%;
-  right: 20%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-/* Each group sits in a clear band of the illustration:
-   top of the arch · between rings and first divider · between dividers ·
-   and the open space between the couple and the peacocks */
-.hero__group--top   { top: 15%; }
-.hero__group--tag   { top: 36.4%; left: 16%; right: 16%; }
-.hero__group--names { top: 46.2%; height: 12.4%; justify-content: center; }
-.hero__group--date  { top: 60.2%; left: 32%; right: 16%; }
-.hero__group--cta   { top: 74.4%; left: 35%; right: 21%; }
-
-.hero__bismillah {
-  margin: 0 0 1.4cqw;
-  font-family: var(--font-serif);
-  font-size: max(11px, 3.2cqw);
-  font-style: italic;
-  color: var(--gold-deep);
-}
-.hero__script-top {
-  margin: .6cqw 0 0;
-  font-family: var(--font-script);
-  font-size: 7.4cqw;
-  line-height: 1.05;
-  color: var(--names);
-}
-.hero__group--tag .eyebrow { font-size: max(8.5px, 2.2cqw); letter-spacing: .24em; }
-.hero__group--tag .hero__tag {
-  margin: .6cqw 0 0;
-  font-family: var(--font-serif);
-  font-size: max(11px, 3.5cqw);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--ink);
-}
-
-.hero__names { display: flex; align-items: baseline; justify-content: center; gap: 2cqw; white-space: nowrap; }
-.hero__names .hero__name { font-size: 9.4cqw; }
-.hero__names .hero__amp { font-size: 6cqw; margin: 0; }
-
-.hero__group--date .date-row { gap: 2.4cqw; }
-.hero__group--date .date-row__day { font-size: 8.6cqw; }
-.hero__group--date .hero__when { font-size: 4.2cqw; }
-.hero__group--date .hero__where { white-space: normal; text-align: left; letter-spacing: .1em; line-height: 1.35; }
-.hero__where .nowrap { white-space: nowrap; }
-
-.hero__group--cta .hero__cta { gap: 1.8cqw; margin: 0; width: 100%; }
-.hero__group--cta .btn { flex: 1; padding: 0 1.2cqw; letter-spacing: .12em; }
+.hero__cta { justify-content: center; gap: 12px; margin: 22px auto 0; padding: 0 20px; max-width: 420px; }
+.hero__cta .btn { flex: 1; min-height: 46px; padding: 0 16px; font-size: 12px; letter-spacing: .16em; }
 .hero .btn--ghost { background: rgb(255 250 242 / .88); }
 .hero .btn--solid { box-shadow: 0 10px 24px -8px rgb(150 46 92 / .8); }
+
+@media (min-width: 1024px) {
+  .hero { padding-top: 4vh; padding-bottom: 10vh; }
+  .hero__frame { width: min(calc(74dvh * var(--art-ratio)), 760px); }
+  .hero__cta { width: 100%; margin-top: 30px; }
+}
 
 /* ---------- Intro: carved palace doors swing open ---------- */
 .intro {
