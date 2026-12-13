@@ -2,7 +2,7 @@
 
 Mor Mahal is a Mughal-inspired shaadi invitation with lotus and peacock motifs, built as a single static page with plain HTML, CSS and vanilla JavaScript. There is no build step.
 
-This copy is the English version of the family's printed Urdu card for **Iqra Sharif & Osama**: Mehndi on Thursday 24 December 2026 at Gulshan-e-Rehmat, Sadar Din Colony, Bahawalnagar, and Barat on Friday 25 December 2026, 2:00 PM, at Al-Quraish Marriage Hall, Bahawalnagar.
+This copy is the English version of the family's printed Urdu card for **Iqra Shafi & Osama**: Mehndi on Thursday 24 December 2026 at Gulshan-e-Rehmat, Sadar Din Colony, Bahawalnagar, and Barat on Friday 25 December 2026, 2:00 PM, at Al-Quraish Marriage Hall, Bahawalnagar.
 
 ## Sections
 
